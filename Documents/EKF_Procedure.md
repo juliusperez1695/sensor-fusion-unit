@@ -17,11 +17,13 @@ Before running the filter, you need:
 ## B. Nominal State vs. Error State
 The filter splits state tracking into a 16D Nominal State (large-signal, non-linear kinematics) and a 15D Error State (small-signal linear perturbations tracked in the 15× 15 covariance matrix $\mathbf{P}$):
 
-Nominal State ($\mathbf{x}$):
-$$\mathbf{x} = \begin{bmatrix} \mathbf{p}^n \\ \mathbf{v}^n \\ \mathbf{q}_{b}^{n} \\ \mathbf{b}_a \\ \mathbf{b}_g \end{bmatrix} \in \mathbb{R}^{16}$$ 
+* Nominal State ($\mathbf{x}$):
+$$
+\mathbf{x} = \begin{bmatrix} \mathbf{p}^n \\ \mathbf{v}^n \\ \mathbf{q}_{b}^{n} \\ \mathbf{b}_a \\ \mathbf{b}_g \end{bmatrix} \in \mathbb{R}^{16}$$ 
 where $\mathbf{p}^n$ is NED position, $\mathbf{v}^n$ is NED velocity, $\mathbf{q}_b^n = [q_w, q_x, q_y, q_z]^T$ rotates body vectors to NED ($\mathbf{R} = \mathbf{R}(\mathbf{q}_b^n)$), and $\mathbf{b}_a, \mathbf{b}_g$ are IMU biases.
-Error State ($\delta\mathbf{x}$):
-$$\delta\mathbf{x} = \begin{bmatrix} \delta\mathbf{p} \\ \delta\mathbf{v} \\ \delta\boldsymbol{\theta} \\ \delta\mathbf{b}_a \\ \delta\mathbf{b}_g \end{bmatrix} \in \mathbb{R}^{15}$$ 
+* Error State ($\delta\mathbf{x}$):
+$$
+\delta\mathbf{x} = \begin{bmatrix} \delta\mathbf{p} \\ \delta\mathbf{v} \\ \delta\boldsymbol{\theta} \\ \delta\mathbf{b}_a \\ \delta\mathbf{b}_g \end{bmatrix} \in \mathbb{R}^{15}$$ 
 True states relate to nominal states via $\mathbf{p}_{\text{true}} = \mathbf{p} + \delta\mathbf{p}$, $\mathbf{v}_{\text{true}} = \mathbf{v} + \delta\mathbf{v}$, and $\mathbf{q}_{\text{true}} = \mathbf{q} \otimes \begin{bmatrix} 1 \\ \frac{1}{2}\delta\boldsymbol{\theta} \end{bmatrix}$.
 
 ------------------------------
